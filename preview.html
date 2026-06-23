@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>❄️  Freeze Me</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="logo">
+        <i class="ri-snowflake-fill"></i>
+        <span>Freeze Me</span>
+      </div>
+
+      <nav class="menu">
+  <a href="index.html"><i class="ri-home-4-line"></i> Home</a>
+  <a href="upload.html"><i class="ri-upload-cloud-2-line"></i> Upload</a>
+  <a href="Subject.html"><i class="ri-crosshair-2-line"></i> Track Subject</a>
+  <a href="effects.html"><i class="ri-magic-line"></i> Effects</a>
+  <a href="preview.html"class="active"><i class="ri-play-circle-line"></i> Preview</a>
+  <a href="export.html"><i class="ri-share-box-line"></i> Export</a>
+</nav>
+
+      <div class="bottom-menu">
+  <a href="settings.html"><i class="ri-settings-3-line"></i> Settings</a>
+  <a href="help.html"><i class="ri-question-line"></i> Help</a>
+</div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+  <section class="preview-adjust-page">
+
+    <div class="page-head">
+      <div>
+        <p>Step 4 of 5</p>
+        <h1>Preview & Adjust</h1>
+        <span>Review your effect and make final visual adjustments before downloading.</span>
+      </div>
+    </div>
+
+    <div class="preview-adjust-layout">
+
+      <!-- LEFT PREVIEW -->
+      <div class="preview-large-panel">
+
+        <div class="preview-image-box">
+          <img src="images/skater.jpg" alt="Preview">
+
+          <div class="before-label">Original</div>
+          <div class="after-label">Effect</div>
+
+          <div class="compare-line">
+            <span><i class="ri-arrow-left-right-line"></i></span>
+          </div>
+        </div>
+
+        <div class="preview-status">
+          <div>
+            <span>Selected Effect</span>
+            <strong>Motion Blur</strong>
+          </div>
+
+          <div>
+            <span>Subject</span>
+            <strong>Detected</strong>
+          </div>
+
+          <div>
+            <span>Output</span>
+            <strong>PNG Image</strong>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT CONTROLS -->
+      <div class="adjust-panel">
+
+        <h3>Final Touches</h3>
+
+        <div class="preset-section">
+          <p>Color Presets</p>
+
+          <div class="preset-grid">
+            <button class="preset active-preset">Natural</button>
+            <button class="preset">Cinematic</button>
+            <button class="preset">Vibrant</button>
+            <button class="preset">Neon</button>
+            <button class="preset">Moody</button>
+            <button class="preset">Soft</button>
+          </div>
+        </div>
+
+        <div class="adjust-section">
+
+          <div class="adjust-row">
+            <div>
+              <h4>Brightness</h4>
+              <span>Lighten or darken the image</span>
+            </div>
+            <input type="range" min="0" max="100" value="55">
+          </div>
+
+          <div class="adjust-row">
+            <div>
+              <h4>Contrast</h4>
+              <span>Improve depth and separation</span>
+            </div>
+            <input type="range" min="0" max="100" value="65">
+          </div>
+
+          <div class="adjust-row">
+            <div>
+              <h4>Saturation</h4>
+              <span>Control color intensity</span>
+            </div>
+            <input type="range" min="0" max="100" value="60">
+          </div>
+
+          <div class="adjust-row">
+            <div>
+              <h4>Sharpness</h4>
+              <span>Enhance final details</span>
+            </div>
+            <input type="range" min="0" max="100" value="45">
+          </div>
+
+        </div>
+
+        <div class="export-summary">
+          <h4>Export Summary</h4>
+
+          <p><span>Resolution</span> <strong>1920 × 1080</strong></p>
+          <p><span>Format</span> <strong>PNG</strong></p>
+          <p><span>Estimated Size</span> <strong>~3.5 MB</strong></p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="page-bottom">
+      <a href="effects.html" class="outline-btn">← Back</a>
+      <a href="export.html" class="continue-btn">Download PNG →</a>
+    </div>
+
+  </section>
+
+</main>
+  </div>
+
+</body>
+</html>

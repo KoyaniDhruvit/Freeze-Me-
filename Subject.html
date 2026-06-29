@@ -45,24 +45,16 @@
         <span>Click on the person or object you want to animate.</span>
       </div>
 
-      <button class="help-btn">
-        <i class="ri-question-line"></i>
-      </button>
+     
     </div>
+<div class="track-video-box" id="videoBox">
 
-    <div class="track-video-box">
-      <img src="images/surf.jpg" alt="Tracking video">
+ <video class="tracking-video" controls muted>
+    <source src="images/WhatsApp Video 2026-06-28 at 23.58.12.mp4" type="video/mp4">
+  </video>
 
-      <div class="video-controls">
-        <i class="ri-play-fill"></i>
-        <span>00:03.42 / 00:12.80</span>
-      </div>
-
-      <div class="timeline">
-        <div class="timeline-fill"></div>
-        <div class="timeline-dot"></div>
-      </div>
-    </div>
+   <div id="trackingDot" class="tracking-dot"></div>
+</div>
 
     <button class="tool-btn active-tool">
         <i class="ri-user-search-line"></i>
@@ -94,6 +86,37 @@
 
 </main>
   </div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const videoBox = document.getElementById("videoBox");
+  const dot = document.getElementById("trackingDot");
 
+  let isDragging = false;
+
+  dot.addEventListener("mousedown", function (e) {
+    isDragging = true;
+    e.stopPropagation();
+  });
+
+  document.addEventListener("mouseup", function () {
+    isDragging = false;
+  });
+
+  document.addEventListener("mousemove", function (e) {
+    if (!isDragging) return;
+
+    const rect = videoBox.getBoundingClientRect();
+
+    let x = e.clientX - rect.left;
+    let y = e.clientY - rect.top;
+
+    x = Math.max(10, Math.min(x, rect.width - 10));
+    y = Math.max(10, Math.min(y, rect.height - 10));
+
+    dot.style.left = x + "px";
+    dot.style.top = y + "px";
+  });
+});
+</script>
 </body>
 </html>

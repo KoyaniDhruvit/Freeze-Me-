@@ -3,111 +3,230 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>❄️  Freeze Me</title>
+  <title>❄️ Freeze Me</title>
   <link rel="stylesheet" href="style.css" />
-
   <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
 </head>
+
 <body>
   <div class="app">
 
-    <!-- SIDEBAR -->
     <aside class="sidebar">
       <div class="logo">
         <i class="ri-snowflake-fill"></i>
         <span>Freeze Me</span>
       </div>
 
-      
-        <nav class="menu">
-  <a href="index.html"><i class="ri-home-4-line"></i> Home</a>
-  <a href="upload.html"><i class="ri-upload-cloud-2-line"></i> Upload</a>
-  <a href="Subject.html"><i class="ri-crosshair-2-line"></i> Track Subject</a>
-  <a href="effects.html" class="active"><i class="ri-magic-line"></i> Choose Effect</a>
-  <a href="preview.html"><i class="ri-play-circle-line"></i> Preview</a>
-  <a href="export.html"><i class="ri-share-box-line"></i> Export</a>
-
-</nav>
+      <nav class="menu">
+        <a href="index.html"><i class="ri-home-4-line"></i> Home</a>
+        <a href="upload.html"><i class="ri-upload-cloud-2-line"></i> Upload</a>
+        <a href="Subject.html"><i class="ri-crosshair-2-line"></i> Track Subject</a>
+        <a href="effects.html" class="active"><i class="ri-magic-line"></i> Choose Effect</a>
+        <a href="preview.html"><i class="ri-play-circle-line"></i> Preview</a>
+        <a href="export.html"><i class="ri-share-box-line"></i> Export</a>
+      </nav>
 
       <div class="bottom-menu">
-  <a href="settings.html"><i class="ri-settings-3-line"></i> Settings</a>
-  <a href="help.html"><i class="ri-question-line"></i> Help</a>
-</div>
+        <a href="settings.html"><i class="ri-settings-3-line"></i> Settings</a>
+        <a href="help.html"><i class="ri-question-line"></i> Help</a>
+      </div>
     </aside>
 
-    <!-- MAIN -->
-   <main class="main">
+    <main class="main">
+      <section class="effects-page new-effects-page">
 
-<section class="effects-page new-effects-page">
+        <div class="page-head">
+          <div>
+            <p>Step 3 of 5</p>
+            <h1>Choose Motion Effect</h1>
+            <span>Select and adjust the motion effect for your tracked subject.</span>
+          </div>
+        </div>
 
-  <div class="page-head">
-    <div>
-      <p>Step 3 of 5</p>
-      <h1>Choose Motion Effect</h1>
-      <span>Select a visual style. You can adjust details in the next step.</span>
-    </div>
+        <div class="effect-layout">
+
+          <div class="effect-controls-panel">
+            <h3>Main Effect</h3>
+
+            <div class="effect-tabs">
+              <button id="motionTab" class="active-tab">Motion Blur</button>
+              <button id="instanceTab">Multiple Instances</button>
+            </div>
+
+            <div id="motionPanel">
+              <div class="control-group">
+                <div class="control-head">
+                  <label>Blur Strength</label>
+                  <span id="blurValue">4</span>
+                </div>
+                <input type="range" min="0" max="10" value="4" data-value="blurValue">
+              </div>
+
+              <div class="control-group">
+                <div class="control-head">
+                  <label>Transparency</label>
+                  <span id="transparencyValue">2</span>
+                </div>
+                <input type="range" min="0" max="10" value="2" data-value="transparencyValue">
+              </div>
+
+              <div class="control-group">
+                <div class="control-head">
+                  <label>Frame Skip</label>
+                  <span id="frameValue">1</span>
+                </div>
+                <input type="range" min="0" max="10" value="1" data-value="frameValue">
+              </div>
+
+              <div class="control-group">
+                <label>Effect Type</label>
+                <select>
+                  <option>Show past</option>
+                  <option>Move the future</option>
+                  <option>Make me center</option>
+                </select>
+                <p class="control-note">Creates a motion trail behind the subject.</p>
+              </div>
+
+              <div class="control-group">
+                <label>Transparency Mode</label>
+                <select>
+                  <option>Uniform</option>
+                  <option>Fade out</option>
+                  <option>Strong to soft</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="instancePanel" style="display:none;">
+              <div class="control-group">
+                <div class="control-head">
+                  <label>Number of Copies</label>
+                  <span id="copyValue">5</span>
+                </div>
+                <input type="range" min="1" max="10" value="5" data-value="copyValue">
+              </div>
+
+              <div class="control-group">
+                <div class="control-head">
+                  <label>Spacing</label>
+                  <span id="spacingValue">4</span>
+                </div>
+                <input type="range" min="0" max="10" value="4" data-value="spacingValue">
+              </div>
+
+              <div class="control-group">
+                <div class="control-head">
+                  <label>Opacity</label>
+                  <span id="opacityValue">6</span>
+                </div>
+                <input type="range" min="0" max="10" value="6" data-value="opacityValue">
+              </div>
+
+              <div class="control-group">
+                <label>Instance Direction</label>
+                <select>
+                  <option>Show past movement</option>
+                  <option>Show future movement</option>
+                  <option>Both directions</option>
+                </select>
+                <p class="control-note">Creates repeated copies of the subject across motion frames.</p>
+              </div>
+
+              <div class="control-group">
+                <label>Blend Mode</label>
+                <select>
+                  <option>Normal</option>
+                  <option>Soft blend</option>
+                  <option>Fade trail</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="effect-preview-panel">
+            <div class="preview-title">
+              <div>
+                <h3>Live Preview</h3>
+                <p id="previewText">Motion blur effect preview</p>
+              </div>
+              <span id="previewMode">Motion Blur</span>
+            </div>
+
+            <div class="effect-preview-image">
+              <img id="effectPreviewImage" src="images/Horse blure.png" alt="Motion Blur Preview">
+
+              <div class="preview-badge">
+                <i class="ri-magic-line"></i>
+                <span id="previewBadgeText">Motion Blur Applied</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="page-bottom">
+          <a href="Subject.html" class="outline-btn">← Back</a>
+          <a href="preview.html" class="continue-btn">Continue →</a>
+        </div>
+
+      </section>
+    </main>
+
   </div>
 
-  <div class="effect-layout">
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const motionTab = document.getElementById("motionTab");
+      const instanceTab = document.getElementById("instanceTab");
 
-    <div class="effect-preview">
-      <img src="images/skater.jpg" alt="Effect Preview">
+      const motionPanel = document.getElementById("motionPanel");
+      const instancePanel = document.getElementById("instancePanel");
 
-      <div class="preview-badge">
-        <i class="ri-magic-line"></i>
-        Motion Blur Selected
-      </div>
-    </div>
+      const previewImage = document.getElementById("effectPreviewImage");
+      const previewMode = document.getElementById("previewMode");
+      const previewText = document.getElementById("previewText");
+      const previewBadgeText = document.getElementById("previewBadgeText");
 
-    <div class="effect-options">
+      motionTab.addEventListener("click", function () {
+        motionTab.classList.add("active-tab");
+        instanceTab.classList.remove("active-tab");
 
-      <div class="effect-option active-effect">
-        <i class="ri-blur-off-line"></i>
-        <div>
-          <h3>Motion Blur</h3>
-          <p>Smooth speed effect for moving subjects.</p>
-        </div>
-        <span>✓</span>
-      </div>
+        motionPanel.style.display = "block";
+        instancePanel.style.display = "none";
 
-      <div class="effect-option">
-        <i class="ri-flashlight-line"></i>
-        <div>
-          <h3>Light Trails</h3>
-          <p>Create glowing movement trails.</p>
-        </div>
-      </div>
+        previewImage.src = "images/Horse blure.png";
+        previewMode.textContent = "Motion Blur";
+        previewText.textContent = "Motion blur effect preview";
+        previewBadgeText.textContent = "Motion Blur Applied";
+      });
 
-      <div class="effect-option">
-        <i class="ri-ghost-line"></i>
-        <div>
-          <h3>Ghost Clone</h3>
-          <p>Add repeated faded subject copies.</p>
-        </div>
-      </div>
+      instanceTab.addEventListener("click", function () {
+        instanceTab.classList.add("active-tab");
+        motionTab.classList.remove("active-tab");
 
-      <div class="effect-option">
-        <i class="ri-sparkling-2-line"></i>
-        <div>
-          <h3>Freeze Burst</h3>
-          <p>Stylized action freeze effect.</p>
-        </div>
-      </div>
+        instancePanel.style.display = "block";
+        motionPanel.style.display = "none";
 
-    </div>
+        previewImage.src = "images/Horse.png";
+        previewMode.textContent = "Multiple Instances";
+        previewText.textContent = "Multiple subject copies preview";
+        previewBadgeText.textContent = "Multiple Instances Applied";
+      });
 
-  </div>
+      const sliders = document.querySelectorAll('input[type="range"]');
 
-<div class="page-bottom">
-  <a href="Subject.html" class="outline-btn">← Back</a>
-  <a href="preview.html" class="continue-btn">Continue →</a>
-</div>
+      sliders.forEach(function (slider) {
+        const valueText = document.getElementById(slider.dataset.value);
 
-</section>
-
-</main>
-
-  </div>
+        slider.addEventListener("input", function () {
+          if (valueText) {
+            valueText.textContent = slider.value;
+          }
+        });
+      });
+    });
+  </script>
 
 </body>
 </html>

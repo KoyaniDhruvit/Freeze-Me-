@@ -18,7 +18,7 @@ html, body {
   width: 100%;
   min-height: 100vh;
   background:
-    radial-gradient(circle at top left, rgba(120, 45, 255, 0.12), transparent 35%),
+    radial-gradient(circle at top left, rgba(42, 10, 102, 0.12), transparent 35%),
     radial-gradient(circle at bottom right, rgba(80, 40, 180, 0.08), transparent 40%),
     #03070d;
 }
@@ -46,7 +46,7 @@ html, body {
 
 .logo i {
   font-size: 38px;
-  color: #8b4cff;
+   color:#6366F1;
 }
 
 .menu,
@@ -75,8 +75,8 @@ html, body {
 }
 
 .menu a.active {
-  background: linear-gradient(135deg, #6f2cff, #3b1e83);
-  box-shadow: 0 0 25px rgba(111, 44, 255, 0.35);
+  background: linear-gradient(135deg, lab(86.28% 3.75 -5.9), #6366F1);
+  box-shadow: 0 0 25px rgba(85, 25, 216, 0.35);
 }
 
 .bottom-menu {
@@ -133,7 +133,7 @@ html, body {
 }
 
 .hero-text p {
-  color: #9b4dff;
+  color: #790bac;
   font-size: 24px;
   font-weight: 800;
   margin-bottom: 10px;
@@ -174,7 +174,7 @@ html, body {
   width: 300px;
   height: 64px;
   border-radius: 8px;
-  background: linear-gradient(135deg, #7d2cff, #4d22c9);
+  background: linear-gradient(135deg, #6366F1, #4d22c9);
   color: white;
   font-size: 17px;
   font-weight: 800;
@@ -222,7 +222,7 @@ html, body {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #8a48ff, #5c24ff);
+  background: linear-gradient(135deg, #6366F1, #5c24ff);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -232,7 +232,7 @@ html, body {
 
 .step-card > i {
   font-size: 46px;
-  color: #9b4dff;
+  color: #6366F1;
   margin-bottom: 14px;
   display: block;
 }
@@ -346,45 +346,75 @@ html, body {
 
 .continue-btn {
   color: white;
-  background: linear-gradient(135deg, #8b35ff, #5726d8);
+  background: linear-gradient(135deg, #6366F1, #5726d8);
 }
 
 /* UPLOAD PAGE */
 
 .upload-layout {
   display: grid;
-  grid-template-columns: 63% 37%;
-  gap: 28px;
+  grid-template-columns: 65% 35%;
+  gap: 30px;
   align-items: start;
 }
 
 .upload-box {
-  height: 600px;
-  width: 800px;
-  border: 2px dashed rgba(255,255,255,0.18);
-  border-radius: 24px;
+  height: 520px;
+  width: 100%;
+  max-width: 850px;
+  padding: 34px;
+  border: 2px dashed rgba(255,255,255,0.14);
+  border-radius: 22px;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: rgba(0,0,0,0.18);
+  background: rgba(255,255,255,0.025);
 }
 
 .upload-box i {
   font-size: 54px;
-  color: #a15cff;
+  color: #6366F1;
 }
 
 .upload-box button {
   border: none;
-  background: linear-gradient(135deg, #8b35ff, #5726d8);
+  background: linear-gradient(135deg, #6366F1, #5726d8);
   color: white;
   padding: 12px 24px;
   border-radius: 8px;
   font-weight: 700;
   gap: 5px;
 }
+#uploadStart,
+#analyzingBox,
+#resultBox {
+  width: 100%;
+  max-width: 430px;
+  text-align: center;
+}
 
+#uploadStart i {
+  font-size: 62px;
+  margin-bottom: 12px;
+  color: #6366F1;
+}
+#uploadStart h3,
+#resultBox h3,
+#analyzingBox h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+#uploadStart p,
+#analyzingBox p {
+  color: #bfc0cc;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#browseBtn {
+  margin-top: 16px;
+}
 .upload-layout {
   align-items: start;
 }
@@ -413,6 +443,48 @@ html, body {
   color: #d8d8e6;
 }
 
+.score-box {
+  margin: 18px 0;
+  padding: 15px 18px;
+  border-radius: 12px;
+  background: rgba(99,102,241,0.14);
+  color: #818CF8;
+  font-weight: 800;
+  font-size: 16px;
+  text-align: left;
+}
+
+.metric-item {
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.045);
+  border: 1px solid rgba(255,255,255,0.10);
+  text-align: left;
+}
+
+.metric-item h4 {
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+.metric-item p {
+  color: #aaaabc;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.analysis-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.analysis-actions button,
+.analysis-actions a {
+  flex: 1;
+  text-align: center;
+}
 /* SUBJECT / TRACK */
 
 .track-video-box {
@@ -433,7 +505,7 @@ html, body {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #9b4dff;
+  background:#7A6FE3;
   box-shadow:
     0 0 0 8px rgba(155,77,255,0.25),
     0 0 22px rgba(155,77,255,1);
@@ -451,7 +523,7 @@ html, body {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #9b4dff;
+  background: #6366F1;
   box-shadow:
     0 0 0 8px rgba(155,77,255,0.18),
     0 0 18px rgba(155,77,255,0.95);
@@ -465,7 +537,7 @@ html, body {
   position: absolute;
   width: 38px;
   height: 38px;
-  border: 2px solid #9b4dff;
+  border: 2px solid #6366F1;
   border-radius: 50%;
   top: 50%;
   left: 50%;
@@ -518,7 +590,7 @@ html, body {
   top: 9px;
   width: 52%;
   height: 3px;
-  background: #9b4dff;
+  background: #6366F1;
 }
 
 .timeline-dot {
@@ -543,7 +615,7 @@ html, body {
 }
 
 .active-tool {
-  border-color: #8b4cff;
+  border-color: #6366F1;
   background: rgba(139,76,255,0.15);
 }
 
@@ -629,7 +701,7 @@ html, body {
 
 .effect-tabs .active-tab {
   background: rgba(139,76,255,0.2);
-  border-color: #8b4cff;
+  border-color: #6366F1;
   color: #caa8ff;
 }
 
@@ -652,14 +724,14 @@ html, body {
 }
 
 .control-head span {
-  color: #9b4dff;
+  color: #6366F1;
   font-weight: 800;
   font-size: 14px;
 }
 
 .control-group input[type="range"] {
   width: 100%;
-  accent-color: #8b4cff;
+  accent-color: #6366F1;
 }
 
 .control-group select {
@@ -733,7 +805,7 @@ html, body {
 }
 
 .effect-preview-image .preview-badge i {
-  color: #9b4dff;
+  color: #6366F1;
 }
 
 /* PREVIEW PAGE */
@@ -863,7 +935,7 @@ html, body {
 
 .adjust-row input[type="range"] {
   width: 100%;
-  accent-color: #8b4cff;
+  accent-color: #6366F1;
 }
 
 /* EXPORT PAGE */

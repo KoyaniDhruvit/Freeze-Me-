@@ -50,11 +50,37 @@
 
     <div class="upload-layout">
 
-      <div class="upload-box">
-        <i class="ri-upload-cloud-2-line"></i>
-        <h3>Drag & Drop your video here</h3>
-        <button>Browse Files</button>
-      </div>
+      <div class="upload-box" id="uploadBox">
+  <input type="file" id="videoInput" accept="video/*" hidden>
+
+  <div id="uploadStart">
+    <i class="ri-upload-cloud-2-line"></i>
+    <h3>Drag & Drop or Browse Video</h3>
+    <p>Recommended: moving subject, stable background</p>
+    <button id="browseBtn">Browse Files</button>
+  </div>
+
+  <div id="analyzingBox" style="display:none;">
+    <h3>Analyzing video...</h3>
+    <p>Evaluating video dynamics for Freeze Me composition</p>
+  </div>
+
+  <div id="resultBox" style="display:none;">
+    <h3>Clip Analytics Summary</h3>
+    <div class="score-box">
+      Compatibility: <span id="scoreValue">0%</span>
+    </div>
+
+    <div id="metricsList"></div>
+
+    <div class="analysis-actions">
+      <button id="resetBtn">Choose Another Video</button>
+      <a href="Subject.html" id="createBtn" class="continue-btn">Create Project</a>
+    </div>
+  </div>
+
+  <canvas id="processingCanvas" hidden></canvas>
+</div>
 
       <div class="video-list">
   <h3>Recommended Videos</h3>
@@ -104,6 +130,118 @@
 </main>
 
   </div>
+<script>
+const uploadBox = document.getElementById("uploadBox");
+const videoInput = document.getElementById("videoInput");
+const browseBtn = document.getElementById("browseBtn");
 
+const uploadStart = document.getElementById("uploadStart");
+const analyzingBox = document.getElementById("analyzingBox");
+const resultBox = document.getElementById("resultBox");
+
+const scoreValue = document.getElementById("scoreValue");
+const metricsList = document.getElementById("metricsList");
+const resetBtn = document.getElementById("resetBtn");
+const canvas = document.getElementById("processingCanvas");
+
+browseBtn.addEventListener("click", function (e) {
+  e.stopPropagation();
+  videoInput.click();
+});
+
+uploadStart.addEventListener("click", function () {
+  videoInput.click();
+});
+
+resultBox.addEventListener("click", function (e) {
+  e.stopPropagation();
+});
+videoInput.addEventListener("change", async function () {
+  const file = videoInput.files[0];
+  if (!file) return;
+
+  uploadStart.style.display = "none";
+  analyzingBox.style.display = "block";
+  resultBox.style.display = "none";
+
+  const result = await analyzeVideo(file);
+
+  analyzingBox.style.display = "none";
+  resultBox.style.display = "block";
+
+  scoreValue.textContent = result.score + "%";
+  metricsList.innerHTML = "";
+
+  result.metrics.forEach(metric => {
+    metricsList.innerHTML += `
+      <div class="metric-item">
+        <h4>${metric.title}</h4>
+        <p>${metric.description}</p>
+      </div>
+    `;
+  });
+});
+
+resetBtn.addEventListener("click", function () {
+  videoInput.value = "";
+  uploadStart.style.display = "block";
+  analyzingBox.style.display = "none";
+  resultBox.style.display = "none";
+});
+
+function analyzeVideo(file) {
+  return new Promise((resolve) => {
+    const video = document.createElement("video");
+    video.src = URL.createObjectURL(file);
+    video.muted = true;
+
+    video.onloadedmetadata = async () => {
+      let score = 100;
+      const metrics = [];
+
+      const duration = video.duration;
+      const width = video.videoWidth;
+      const height = video.videoHeight;
+
+      if (duration < 2) {
+        score -= 30;
+        metrics.push({
+          title: "Clip Length Insufficient",
+          description: `Duration is only ${duration.toFixed(1)}s. Use at least 2–3 seconds.`
+        });
+      } else if (duration > 12) {
+        score -= 20;
+        metrics.push({
+          title: "Extended Timeline Warning",
+          description: `Duration is ${duration.toFixed(1)}s. 3–6 seconds is recommended.`
+        });
+      } else {
+        metrics.push({
+          title: "Ideal Frame Window Length",
+          description: `Good duration: ${duration.toFixed(1)}s.`
+        });
+      }
+
+      if (width > 1920 || height > 1080) {
+        score -= 15;
+        metrics.push({
+          title: "High Pixel Processing Load",
+          description: `${width}x${height}px detected. Rendering may be slower.`
+        });
+      } else {
+        metrics.push({
+          title: "Standard Canvas Dimensions",
+          description: `${width}x${height}px is suitable for preview.`
+        });
+      }
+
+      resolve({
+        score: Math.max(0, score),
+        metrics
+      });
+    };
+  });
+}
+</script>
 </body>
 </html>
